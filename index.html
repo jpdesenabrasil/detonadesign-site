@@ -670,6 +670,29 @@
       }
     }
 
+  
+    .flyer-wall { position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.43; }
+    .flyer-wall::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(0,0,0,.63), transparent 75%); }
+    .flyer-track { display:flex; width:max-content; height:100%; animation:moveRight 108.75s linear infinite; }
+    .flyer-group { display:flex; flex:none; min-width:100vw; }
+    .flyer-group img { height:100%; width:max(56.25svh,8.34vw); max-width:none; object-fit:cover; }
+    .main-logo { animation:logoPulse 5s ease-in-out infinite, rgbGlitch 4s steps(1,end) infinite; }
+    @keyframes rgbGlitch {
+      0%,94%,100% { filter:drop-shadow(0 0 26px rgba(0,239,116,.1)) drop-shadow(0 26px 45px rgba(0,0,0,.8)); }
+      95%,98% { filter:drop-shadow(-5px 0 #ff165a) drop-shadow(5px 1px #00edff); translate:2px 0; }
+      97% { filter:drop-shadow(4px -1px #ff165a) drop-shadow(-5px 0 #00edff); translate:-2px 0; }
+    }
+    .portfolio-trigger { font-family:inherit; }
+    .portfolio-dialog { margin:auto; width:min(92vw,840px); max-height:90svh; overflow:auto; padding:20px; background:#090909; color:white; border:1px solid var(--line); }
+    .portfolio-dialog::backdrop { background:rgba(0,0,0,.87); }
+    .portfolio-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .portfolio-head h2 { font-size:1.4rem; }
+    .portfolio-head button { cursor:pointer; }
+    .portfolio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:16px; }
+    .portfolio-grid video { display:block; width:100%; aspect-ratio:9/16; background:#000; }
+    .portfolio-grid figcaption { margin-top:6px; font-size:.9rem; }
+    @media (max-height:760px) { .logo-shell { width:min(720px,92vw,max(16svh,calc((100svh - 310px)*1.27))); } }
+    @media (max-height:480px) { .hero-inner { padding:78px 0 4px; } .hero .services-rail { top:4px; height:38px; min-height:38px; } .hero-inner .status,.hero-inner .year-line,.hero-actions { margin-block:5px; } }
   </style>
 </head>
 
@@ -678,6 +701,7 @@
 
   <main>
     <section class="hero" id="inicio">
+      <div class="flyer-wall" aria-hidden="true"><div class="flyer-track"><div class="flyer-group"><img src="media/flyer-13.webp" alt=""><img src="media/flyer-14.webp" alt=""><img src="media/flyer-15.webp" alt=""><img src="media/flyer-16.webp" alt=""><img src="media/flyer-17.webp" alt=""><img src="media/flyer-18.webp" alt=""><img src="media/flyer-01.webp" alt=""><img src="media/flyer-02.webp" alt=""><img src="media/flyer-03.webp" alt=""><img src="media/flyer-04.webp" alt=""><img src="media/flyer-05.webp" alt=""><img src="media/flyer-06.webp" alt=""><img src="media/flyer-07.webp" alt=""><img src="media/flyer-08.webp" alt=""><img src="media/flyer-09.webp" alt=""><img src="media/flyer-10.webp" alt=""><img src="media/flyer-11.webp" alt=""><img src="media/flyer-12.webp" alt=""></div><div class="flyer-group"><img src="media/flyer-13.webp" alt=""><img src="media/flyer-14.webp" alt=""><img src="media/flyer-15.webp" alt=""><img src="media/flyer-16.webp" alt=""><img src="media/flyer-17.webp" alt=""><img src="media/flyer-18.webp" alt=""><img src="media/flyer-01.webp" alt=""><img src="media/flyer-02.webp" alt=""><img src="media/flyer-03.webp" alt=""><img src="media/flyer-04.webp" alt=""><img src="media/flyer-05.webp" alt=""><img src="media/flyer-06.webp" alt=""><img src="media/flyer-07.webp" alt=""><img src="media/flyer-08.webp" alt=""><img src="media/flyer-09.webp" alt=""><img src="media/flyer-10.webp" alt=""><img src="media/flyer-11.webp" alt=""><img src="media/flyer-12.webp" alt=""></div></div></div>
       <div class="wave-lines" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
@@ -732,10 +756,34 @@
         <div class="hero-actions">
           <a id="whatsappBtn" class="btn primary" href="https://api.whatsapp.com/send/?phone=5511977891820&amp;text=Ol%C3%A1+Detona+Design%21+Quero+solicitar+um+or%C3%A7amento.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
           <a id="instagramBtn" class="btn" href="https://www.instagram.com/detonadesign/" target="_blank" rel="noopener noreferrer">Ver Instagram</a>
+          <button type="button" id="openPortfolio" class="btn portfolio-trigger">Ver vídeos</button>
         </div>
       </div>
     </section>
   </main>
+  <dialog class="portfolio-dialog" aria-labelledby="portfolioTitle">
+    <header class="portfolio-head"><h2 id="portfolioTitle">Vídeos</h2><form method="dialog"><button class="btn">Fechar</button></form></header>
+    <div class="portfolio-grid"><figure><video controls playsinline preload="none" aria-label="Andrômeda · 24 de setembro" poster="media/video-6.jpg" src="media/video-6.mp4"></video><figcaption>Andrômeda · 24 de setembro</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Major · 27 de setembro" poster="media/video-7.jpg" src="media/video-7.mp4"></video><figcaption>Major · 27 de setembro</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Som de Preto · Agenda de outubro" poster="media/video-8.jpg" src="media/video-8.mp4"></video><figcaption>Som de Preto · Agenda de outubro</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Priscila · Agenda da semana" poster="media/video-9.jpg" src="media/video-9.mp4"></video><figcaption>Priscila · Agenda da semana</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Agenda semanal · 25 a 27" poster="media/video-10.jpg" src="media/video-10.mp4"></video><figcaption>Agenda semanal · 25 a 27</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Doha · 12 de setembro" poster="media/video-1.jpg" src="media/video-1.mp4"></video><figcaption>Doha · 12 de setembro</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Kibishow · 19 de novembro" poster="media/video-2.jpg" src="media/video-2.mp4"></video><figcaption>Kibishow · 19 de novembro</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Universo · Aniversário de 6 anos" poster="media/video-3.jpg" src="media/video-3.mp4"></video><figcaption>Universo · Aniversário de 6 anos</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Universo Delas · Ressaca BDAY" poster="media/video-4.jpg" src="media/video-4.mp4"></video><figcaption>Universo Delas · Ressaca BDAY</figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Universo Delas · 17 dias" poster="media/video-5.jpg" src="media/video-5.mp4"></video><figcaption>Universo Delas · 17 dias</figcaption></figure></div>
+  </dialog>
+  <script>
+    const portfolio = document.querySelector(".portfolio-dialog");
+    document.querySelector("#openPortfolio").addEventListener("click", () => portfolio.showModal());
+    const players = portfolio.querySelectorAll("video");
+    for (const player of players) {
+      player.addEventListener("play", () => {
+        for (const other of players) if (other !== player) other.pause();
+      });
+    }
+    portfolio.addEventListener("close", () => players.forEach(player => player.pause()));
+  </script>
 
   
 
